@@ -1,0 +1,775 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 EverDrive GB X7 Cover Menu contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+This license covers this project's source code and patch. It does not grant
+rights to Krikzz's original firmware, commercial games, artwork, or separately
+licensed runtime dependencies. Those materials are not part of this license.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data: blob:; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>Everdrive GB X7 Cover Art</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1020;--panel:#19213d;--line:#414368;--text:#f0efff;--muted:#b2b9d7;--accent:#8ebfff;--violet:#c5a5ff;--cyan:#88deff;--ink:#111d3c;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 90% 10%,#48226855,transparent 55%),radial-gradient(ellipse at 5% 40%,#194b8340,transparent 60%),var(--bg);background-attachment:fixed}
+main{max-width:920px;margin:auto;padding:44px 26px 28px}
+header{margin-bottom:30px}
+h1{font-size:34px;line-height:1.18;letter-spacing:-1px;margin:0;text-wrap:balance;color:#c7baff;background:linear-gradient(100deg,#9fdcff,#cbb4ff 65%,#e3b6f4);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+h2{font-size:19px;line-height:1.3;margin:0}
+p{margin:10px 0;color:var(--muted)}
+a{color:var(--accent);text-underline-offset:3px}
+.layout{display:block}.steps{display:grid;gap:18px}
+.step{border:1px solid #414d79;background:linear-gradient(135deg,#192c49,#211b3b);border-radius:16px;padding:24px;box-shadow:0 8px 24px #05081728}
+.step:nth-child(2){background:linear-gradient(135deg,#2c1d45,#1a2441);border-color:#60447f}
+.step-head{display:flex;align-items:center;gap:12px}
+.number{display:inline-grid;place-items:center;flex-shrink:0;width:30px;height:30px;border:1px solid #5f88be;border-radius:9px;background:#20416a55;color:var(--cyan);font-size:13px}
+.step:nth-child(2) .number{background:#50306c66;border-color:#9569c2;color:#e0bfff}
+.preview-step{background:linear-gradient(135deg,#261b42,#172b46);border-color:#66528b}
+.preview-step .number{background:#48326b66;border-color:#9f79ca;color:#e1c4ff}
+.hint{font-size:13px}.example code{font-size:12px;overflow-wrap:anywhere;color:#b2e2ff;background:#1a244c;padding:2px 4px;border-radius:4px}
+.artwork-help{margin-top:20px}
+.card-row,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+button{font:600 14px system-ui,sans-serif;padding:12px 18px;border:1px solid transparent;border-radius:9px;background:linear-gradient(115deg,#8fc5ff,#b8a0ff);color:var(--ink);cursor:pointer}
+button:hover{filter:brightness(1.08)}
+button.secondary{background:#171b3255;border-color:#64638e;color:var(--text)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--violet);outline-offset:4px}
+#card-name{font-size:14px;overflow-wrap:anywhere}
+#card-state{color:var(--accent);font-size:12px}
+#card-state.connected{display:inline-block;color:#a2e9ff;background:#19405c99;border:1px solid #417a9b;border-radius:20px;padding:2px 8px;margin-top:4px}
+#card-state.connected::before{content:'● ';font-size:10px}
+#os-info{margin-top:20px}
+#install-area{margin-top:16px;padding:16px;border:1px solid #44436d;border-radius:12px;background:#131b30aa}
+#install-area .actions{margin-top:0}
+#install-area.is-next{border-color:#c09aff;background:linear-gradient(115deg,#243c63,#43275e);box-shadow:0 0 0 1px #b38bff33,0 6px 24px #8a50da22}
+#install-next{margin:0 0 12px;color:#f0dfff;font-size:15px;font-weight:700}
+#install-area.is-next #install{background:linear-gradient(100deg,#91ccff,#c5a6ff);box-shadow:0 4px 16px #a16cf438;border-color:#ddc7ff}
+#install-area.is-complete{border-color:#4c82a1;background:linear-gradient(115deg,#18304b,#27213e)}
+#install-area.is-complete #install-next{color:#a4e8ff}
+.lock-notice{padding:10px 12px;border:1px solid #715792;border-radius:8px;background:#362447;color:#dcc5fc}
+.fields{display:grid;gap:12px;margin:18px 0}
+label{font-size:13px;color:var(--text);display:block}
+select{display:block;width:100%;font:14px system-ui,sans-serif;color:var(--text);background:#111a30;border:1px solid #58527f;border-radius:9px;padding:12px;margin-top:6px}
+select:disabled{opacity:.5}
+.preview-empty{height:160px;display:grid;place-items:center;text-align:center;border:1px dashed #8965ac;background:linear-gradient(120deg,#1b264544,#38234d66);border-radius:11px;margin:22px 0;color:#ccbdeb;font-size:15px;padding:24px}
+.preview-row{display:flex;gap:32px;align-items:flex-end;justify-content:center;margin:26px 0 8px;min-height:160px}
+figure{margin:0}canvas{background:#000;image-rendering:pixelated;display:block;box-shadow:0 0 0 1px #7a62a0}
+figcaption{font-size:11px;color:var(--muted);text-align:center;margin-top:8px}
+#preview-name{font-size:13px;overflow-wrap:anywhere;text-align:center}
+.status-box{margin-top:20px;border:1px solid #4b4c78;border-radius:12px;padding:18px 22px;background:linear-gradient(115deg,#15243d,#29203e)}
+#status{margin:0;font-size:14px;color:var(--text)}#status.error{color:#ffb4a9}
+progress{width:100%;height:6px;margin-top:14px;accent-color:var(--violet)}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:24px;font-size:12px;color:var(--muted)}
+#compatibility{border:1px solid #ac7665;background:#382920;border-radius:10px;padding:15px;margin-bottom:20px;color:#ffd2bd}
+
+.source-emphasis{font-weight:800;color:#f4e7ff;background:#68438a88;padding:2px 5px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.system-name{font-size:14px;font-weight:800;white-space:nowrap;padding:2px 7px;border-radius:5px;border:1px solid #537f9e;background:#23436677;color:#b0e8ff}
+.system-gbc{border-color:#8d64ac;background:#4d2e6677;color:#e4c3ff}
+.completion{margin-top:22px;padding:30px 24px;text-align:center;border:1px solid #a28cdb;border-radius:16px;background:linear-gradient(120deg,#1e3d60,#48265f);box-shadow:0 8px 36px #8d52d229}
+.completion-mark{display:grid;place-items:center;width:48px;height:48px;margin:0 auto 14px;border:1px solid #b8dfff;border-radius:50%;background:linear-gradient(135deg,#91d5ff,#d0a8ff);color:#142744;font-size:29px;font-weight:800}
+.completion h2{font-size:clamp(25px,3vw,34px);line-height:1.25;text-wrap:balance;color:#f5efff}
+[hidden]{display:none!important}
+@media(max-width:640px){main{padding:28px 16px}.step{padding:20px}.preview-empty{height:140px}.preview-row{gap:20px}h1{font-size:29px}#install-area .actions{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:no-preference){button{transition:filter .12s,box-shadow .12s}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Everdrive GB X7 Cover Art</h1></header>
+<div id="compatibility" hidden>Direct SD-card access needs desktop <strong>Chrome or Edge</strong>. Open this app in one of these browsers. Firefox, Safari and mobile browsers cannot run this workflow.</div>
+<div class="layout">
+<div class="steps">
+<section class="step"><div class="step-head"><span class="number">01</span><h2>Install custom firmware</h2></div><p class="hint">Back up your SD card first. Choose the card itself — the folder containing <strong>GBCSYS</strong>.</p><div class="card-row"><button id="choose">Choose SD card</button><div><div id="card-name">No card selected</div><div id="card-state">Read and write access required</div></div></div><p id="os-info" class="hint">We’ll find GBCSYS/GBCOS.BIN automatically. It must be original OS 1.06 or this menu’s V9 version.</p><div id="install-area"><p id="install-next" role="status" aria-live="polite" hidden></p><div class="actions"><button id="install" aria-describedby="install-next" disabled>Install menu</button><a class="hint" href="https://krikzz.com/pub/support/everdrive-gb/x-series/OS/GBC-OS-v1.06.zip" target="_blank" rel="noopener noreferrer">Get original OS 1.06 ↗</a></div></div></section>
+<section class="step"><div class="step-head"><span class="number">02</span><h2>Build your covers</h2></div><p class="hint lock-notice" id="covers-lock">Install the menu in Step 1 to unlock artwork selection.</p><p class="hint">Select where your <strong class="source-emphasis">existing/scraped artwork</strong> is stored on the SD card. They must be in two separate folders for each GB and GBC.</p><p class="hint example artwork-help">You'll need to supply your own artwork. Use tools like <a href="https://github.com/tzubertowski/mini-scraper-cfw" target="_blank" rel="noopener noreferrer">Mini Scraper ↗</a>, <a href="https://www.launchbox-app.com/" target="_blank" rel="noopener noreferrer">LaunchBox ↗</a> or similar to scrape your own.<br>Put them in separate folders for GB and GBC. Example: <code>/GB/Imgs/GBgame(USA).png</code> and <code>/GBC/Imgs/GBCgame(USA).png</code><br>Your existing ROM folder layout can stay as it is. Example: <code>/GB/GBgame(USA).gb</code> and <code>/GBC/GBCgame(USA).gbc</code><br>The .png file names must match the respective rom names.</p><div class="fields"><label for="gb"><strong class="system-name system-gb">GAME BOY</strong> source artwork folder<select id="gb" disabled><option value="-">Skip this system</option></select></label><label for="gbc"><strong class="system-name system-gbc">GAME BOY Color</strong> source artwork folder<select id="gbc" disabled><option value="-">Skip this system</option></select></label></div><p class="hint">Creates a <strong>COVERS</strong> folder at the card’s root. Rebuilding updates generated covers; your source images stay intact.</p><p class="hint" id="library-info" hidden></p><div class="actions"><button id="build" disabled>Build covers</button><button id="rescan" class="secondary" disabled>Refresh folders</button></div></section>
+<section class="step preview-step" id="preview-step"><div class="step-head"><span class="number">03</span><h2>Artwork generation preview</h2></div><div id="preview-empty" class="preview-empty">Watch your artwork being built!</div><div id="preview-content" hidden><div class="preview-row"><figure><canvas id="small-preview" width="64" height="80" aria-label="Converted thumbnail"></canvas><figcaption>64 × 80</figcaption></figure><figure><canvas id="full-preview" width="160" height="144" aria-label="Converted full-screen artwork"></canvas><figcaption>160 × 144</figcaption></figure></div><p id="preview-name"></p></div></section>
+</div>
+</div>
+<div class="status-box"><p id="status" role="status" aria-live="polite">Ready when you are. Connect your SD card to begin.</p><progress id="progress" hidden aria-label="Conversion progress"></progress><div class="actions"><button id="cancel" class="secondary" hidden>Cancel</button><button id="report" class="secondary" hidden>Download report</button></div></div>
+<section id="completion" class="completion" role="status" aria-live="polite" hidden><span class="completion-mark" aria-hidden="true">✓</span><h2>You're all set! Enjoy your new cover art!</h2></section>
+<footer><span>Cover Menu 0.12.4 · Menu V9 · OS 1.06 / FPGA 07</span><span>Independent community project. Made by <a href="https://github.com/LemonCoda" target="_blank" rel="noopener noreferrer">LemonCoda</a></span></footer>
+</main>
+<script>
+const APP_DATA = {"version": "0.12.4", "patch": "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", "worker": "/* Browser conversion and record formats. No network or filesystem access. */\n(function (scope) {\n  'use strict';\n  const ORIGINAL_SHA = 'c61824768584b01f7fabe290eccc5dd9e10d78c49cc948a9addba1fb86204635';\n  const PATCHED_SHA = '79177677deb1fb6ad0246ffb3f61932383299cd5613ba548e9eefd2f320b468d';\n  const PATCH_SHA = '23f52d58645fb7987eab9ce143edd8769860468e3bf267277d13b0eba16493b2';\n  const R = new Uint8Array(32768), G = new Uint8Array(32768), B = new Uint8Array(32768), C = new Uint8Array(32768);\n  for (let c = 0; c < 32768; c++) {\n    R[c] = c & 31; G[c] = (c >>> 5) & 31; B[c] = (c >>> 10) & 31;\n    C[c] = Math.max(R[c], G[c], B[c]) - Math.min(R[c], G[c], B[c]);\n  }\n  const CRC = new Uint32Array(256);\n  for (let i = 0; i < 256; i++) {\n    let c = i;\n    for (let j = 0; j < 8; j++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;\n    CRC[i] = c >>> 0;\n  }\n  function identity(name) {\n    if (!/^[\\x20-\\x7e]{1,210}$/.test(name) || /[/\\\\]/.test(name)) throw new Error('Unsupported ROM filename: ' + name);\n    let crc = 0xffffffff;\n    for (const char of name.toUpperCase()) crc = CRC[(crc ^ char.charCodeAt(0)) & 255] ^ (crc >>> 8);\n    return (crc ^ 0xffffffff) >>> 0;\n  }\n  function coverPath(key, full = false) {\n    const hex = (key >>> 0).toString(16).toUpperCase().padStart(8, '0');\n    return hex[0] + '/' + (full ? 'P' : 'C') + hex + '.CVR';\n  }\n  async function sha256(bytes) {\n    const result = new Uint8Array(await scope.crypto.subtle.digest('SHA-256', bytes));\n    return Array.from(result, b => b.toString(16).padStart(2, '0')).join('');\n  }\n  function equal(a, b) { return a.length === b.length && a.every((v, i) => v === b[i]); }\n  function applyIPS(original, patch) {\n    const ascii = (start, length) => String.fromCharCode(...patch.subarray(start, start + length));\n    if (ascii(0, 5) !== 'PATCH') throw new Error('Invalid patch header.');\n    const output = new Uint8Array(original), used = new Uint8Array(original.length);\n    let p = 5;\n    while (true) {\n      if (ascii(p, 3) === 'EOF') {\n        if (p + 3 !== patch.length) throw new Error('Unexpected patch trailer.');\n        return output;\n      }\n      if (p + 5 > patch.length) throw new Error('Truncated patch.');\n      const offset = patch[p] * 65536 + patch[p + 1] * 256 + patch[p + 2];\n      let count = patch[p + 3] * 256 + patch[p + 4]; p += 5;\n      let bytes;\n      if (!count) {\n        if (p + 3 > patch.length) throw new Error('Truncated patch run.');\n        count = patch[p] * 256 + patch[p + 1]; bytes = new Uint8Array(count).fill(patch[p + 2]); p += 3;\n      } else {\n        if (p + count > patch.length) throw new Error('Truncated patch data.');\n        bytes = patch.subarray(p, p + count); p += count;\n      }\n      if (!count || offset + count > output.length || used.subarray(offset, offset + count).some(Boolean)) throw new Error('Invalid patch range.');\n      used.fill(1, offset, offset + count); output.set(bytes, offset);\n    }\n  }\n  async function patchedOS(original, patch) {\n    if (await sha256(patch) !== PATCH_SHA) throw new Error('The bundled patch is damaged. Download a fresh app.');\n    const hash = await sha256(original);\n    if (original.length !== 81920 || (hash !== ORIGINAL_SHA && hash !== PATCHED_SHA)) {\n      throw new Error('Use the original OS 1.06 GBCOS.BIN. This file is not a supported original or the exact V9 menu.');\n    }\n    const output = hash === PATCHED_SHA ? original : applyIPS(original, patch);\n    if (await sha256(output) !== PATCHED_SHA) throw new Error('Patched OS verification failed. Nothing was written.');\n    return {output, alreadyInstalled: hash === PATCHED_SHA};\n  }\n  const distance = (a, b) => (R[a] - R[b]) ** 2 + (G[a] - G[b]) ** 2 + (B[a] - B[b]) ** 2 + 2 * (C[a] - C[b]) ** 2;\n  function roundEven(value) {\n    const lower = Math.floor(value), fraction = value - lower;\n    return fraction === 0.5 ? lower + (lower % 2) : Math.round(value);\n  }\n  function centre(histogram) {\n    let count = 0, r = 0, g = 0, b = 0, chroma = 0;\n    for (const [c, n] of histogram) { count += n; r += R[c] * n; g += G[c] * n; b += B[c] * n; chroma += C[c] * n; }\n    const mean = [r / count, g / count, b / count];\n    let high = 0, low = 0;\n    for (let i = 1; i < 3; i++) { if (mean[i] > mean[high]) high = i; if (mean[i] < mean[low]) low = i; }\n    const adjust = 2 / 5 * (chroma / count - (mean[high] - mean[low]));\n    mean[high] += adjust; mean[low] -= adjust;\n    const v = mean.map(x => Math.max(0, Math.min(31, roundEven(x))));\n    return v[0] | (v[1] << 5) | (v[2] << 10);\n  }\n  function paletteFor(histogram) {\n    let palette;\n    if (histogram.size <= 4) {\n      palette = [...histogram.keys()];\n      while (palette.length < 4) palette.push(palette[0]);\n      return palette;\n    }\n    const boxes = [[...histogram.entries()]];\n    while (boxes.length < 4) {\n      let chosen = -1, axis = R, best = -1;\n      boxes.forEach((box, index) => {\n        if (box.length < 2) return;\n        const total = box.reduce((sum, e) => sum + e[1], 0);\n        for (const channel of [R, G, B]) {\n          let low = 31, high = 0;\n          for (const [c] of box) { low = Math.min(low, channel[c]); high = Math.max(high, channel[c]); }\n          const score = (high - low) * total;\n          if (score > best) { best = score; chosen = index; axis = channel; }\n        }\n      });\n      if (chosen < 0) break;\n      const box = boxes[chosen].slice().sort((a, b) => axis[a[0]] - axis[b[0]] || a[0] - b[0]);\n      const half = box.reduce((sum, e) => sum + e[1], 0) / 2;\n      let sum = 0, middle = 0;\n      do { sum += box[middle++][1]; } while (sum < half && middle < box.length - 1);\n      middle = Math.min(middle, box.length - 1);\n      boxes.splice(chosen, 1, box.slice(0, middle), box.slice(middle));\n    }\n    palette = boxes.map(box => centre(box));\n    while (palette.length < 4) palette.push(palette[0]);\n    for (let iteration = 0; iteration < 2; iteration++) {\n      const groups = [new Map(), new Map(), new Map(), new Map()];\n      for (const [c, n] of histogram) {\n        let winner = 0;\n        for (let j = 1; j < 4; j++) if (distance(c, palette[j]) < distance(c, palette[winner])) winner = j;\n        groups[winner].set(c, n);\n      }\n      const updated = groups.map((group, i) => group.size ? centre(group) : palette[i]);\n      if (equal(updated, palette)) break;\n      palette = updated;\n    }\n    return palette;\n  }\n  function lanczos(x) {\n    x = Math.abs(x);\n    if (x < 1e-9) return 1;\n    if (x >= 3) return 0;\n    return Math.sin(Math.PI * x) * Math.sin(Math.PI * x / 3) / (Math.PI * Math.PI * x * x / 3);\n  }\n  function weights(input, output) {\n    const scale = input / output, filter = Math.max(1, scale), radius = 3 * filter;\n    return Array.from({length: output}, (_, i) => {\n      const centre = (i + 0.5) * scale - 0.5;\n      const start = Math.max(0, Math.ceil(centre - radius)), end = Math.min(input - 1, Math.floor(centre + radius));\n      const list = []; let sum = 0;\n      for (let x = start; x <= end; x++) { const w = lanczos((x - centre) / filter); list.push([x, w]); sum += w; }\n      return list.map(([x, w]) => [x, w / sum]);\n    });\n  }\n  function fitImage(rgba, sourceWidth, sourceHeight, width, height) {\n    if (!Number.isInteger(sourceWidth) || !Number.isInteger(sourceHeight) || sourceWidth < 1 || sourceHeight < 1 || rgba.length !== sourceWidth * sourceHeight * 4) throw new Error('Invalid source image.');\n    if (sourceWidth * sourceHeight > 32000000) throw new Error('Image exceeds 32 megapixels. Resize the source image first.');\n    const scale = Math.min(width / sourceWidth, height / sourceHeight);\n    const w = Math.max(1, Math.min(width, roundEven(sourceWidth * scale)));\n    const h = Math.max(1, Math.min(height, roundEven(sourceHeight * scale)));\n    const xWeights = weights(sourceWidth, w), yWeights = weights(sourceHeight, h);\n    const horizontal = new Float32Array(w * sourceHeight * 3);\n    for (let y = 0; y < sourceHeight; y++) for (let x = 0; x < w; x++) {\n      const target = (y * w + x) * 3;\n      for (const [sx, weight] of xWeights[x]) {\n        const p = (y * sourceWidth + sx) * 4, alpha = rgba[p + 3] / 255;\n        for (let c = 0; c < 3; c++) horizontal[target + c] += rgba[p + c] * alpha * weight;\n      }\n    }\n    const pixels = new Uint16Array(width * height);\n    const left = Math.floor((width - w) / 2), top = Math.floor((height - h) / 2);\n    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {\n      const rgb = [0, 0, 0];\n      for (const [sy, weight] of yWeights[y]) for (let c = 0; c < 3; c++) rgb[c] += horizontal[(sy * w + x) * 3 + c] * weight;\n      const v = rgb.map(value => Math.round(Math.max(0, Math.min(255, value)) * 31 / 255));\n      pixels[(y + top) * width + x + left] = v[0] | (v[1] << 5) | (v[2] << 10);\n    }\n    return pixels;\n  }\n  function encodePixels(pixels, width, height, count, base) {\n    const columns = width / 8, tileCount = width * height / 64;\n    if (!Number.isInteger(columns) || height % 8 || pixels.length !== width * height || count < 1 || count > 8 || base < 0 || base + count > 8) throw new Error('Invalid cover geometry.');\n    const tiles = [], all = new Map();\n    for (let ty = 0; ty < height; ty += 8) for (let tx = 0; tx < width; tx += 8) {\n      const hist = new Map(), colors = [];\n      for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {\n        const c = pixels[(ty + y) * width + tx + x]; colors.push(c);\n        hist.set(c, (hist.get(c) || 0) + 1); all.set(c, (all.get(c) || 0) + 1);\n      }\n      tiles.push({hist, colors});\n    }\n    const candidates = tiles.map(t => paletteFor(t.hist)), palettes = [paletteFor(all)], caches = new Map();\n    function error(hist, palette) {\n      const key = palette.join(',');\n      let cache = caches.get(key);\n      if (!cache) { cache = new Uint16Array(32768).fill(65535); caches.set(key, cache); }\n      let total = 0;\n      for (const [c, n] of hist) {\n        if (cache[c] === 65535) cache[c] = Math.min(...palette.map(p => distance(c, p)));\n        total += cache[c] * n;\n      }\n      return total;\n    }\n    while (palettes.length < count) {\n      let worst = 0, score = -1;\n      tiles.forEach((t, i) => { const cost = Math.min(...palettes.map(p => error(t.hist, p))); if (cost > score) { score = cost; worst = i; } });\n      palettes.push(candidates[worst]);\n    }\n    function assignments() {\n      return tiles.map(t => {\n        let winner = 0, cost = error(t.hist, palettes[0]);\n        for (let j = 1; j < count; j++) { const next = error(t.hist, palettes[j]); if (next < cost) { cost = next; winner = j; } }\n        return winner;\n      });\n    }\n    for (let iteration = 0; iteration < 4; iteration++) {\n      const assigned = assignments(), groups = Array.from({length: count}, () => new Map());\n      tiles.forEach((t, i) => { const g = groups[assigned[i]]; for (const [c, n] of t.hist) g.set(c, (g.get(c) || 0) + n); });\n      groups.forEach((group, i) => { if (group.size) palettes[i] = paletteFor(group); });\n    }\n    const assigned = assignments(), output = new Uint8Array(count * 8 + tileCount * 17), view = new DataView(output.buffer);\n    palettes.forEach((p, i) => p.forEach((c, j) => view.setUint16(i * 8 + j * 2, c, true)));\n    tiles.forEach((tile, i) => {\n      output[count * 8 + i] = assigned[i] + base;\n      const palette = palettes[assigned[i]];\n      for (let y = 0; y < 8; y++) {\n        let low = 0, high = 0;\n        for (let x = 0; x < 8; x++) {\n          const c = tile.colors[y * 8 + x]; let index = 0;\n          for (let j = 1; j < 4; j++) if (distance(c, palette[j]) < distance(c, palette[index])) index = j;\n          low |= (index & 1) << (7 - x); high |= (index >>> 1) << (7 - x);\n        }\n        output[count * 8 + tileCount + i * 16 + y * 2] = low;\n        output[count * 8 + tileCount + i * 16 + y * 2 + 1] = high;\n      }\n    });\n    return output;\n  }\n  function convertRGBA(rgba, width, height) {\n    return {\n      small: encodePixels(fitImage(rgba, width, height, 64, 80), 64, 80, 7, 1),\n      full: encodePixels(fitImage(rgba, width, height, 160, 144), 160, 144, 8, 0)\n    };\n  }\n  function record(key, payload, full = false) {\n    if (payload.length !== (full ? 6184 : 1416)) throw new Error('Wrong artwork payload size.');\n    const output = new Uint8Array(full ? 6656 : 1536), view = new DataView(output.buffer);\n    output.set(new TextEncoder().encode(full ? 'X7FULL01' : 'X7COVR01'));\n    view.setUint32(8, key, true);\n    if (full) { output.set(payload.subarray(0, 424), 64); output.set(payload.subarray(424), 512); }\n    else output.set(payload, 120);\n    let sum = 0;\n    for (let i = full ? 64 : 120; i < output.length; i++) sum += output[i];\n    view.setUint16(12, sum & 65535, true);\n    validateRecord(output, key, full);\n    return output;\n  }\n  function validateRecord(data, key, full = false) {\n    const view = new DataView(data.buffer, data.byteOffset, data.byteLength);\n    if (data.length !== (full ? 6656 : 1536) || String.fromCharCode(...data.subarray(0, 8)) !== (full ? 'X7FULL01' : 'X7COVR01') || view.getUint32(8, true) !== (key >>> 0)) throw new Error('Invalid cover record.');\n    let sum = 0;\n    for (let i = full ? 64 : 120; i < data.length; i++) sum += data[i];\n    if ((sum & 65535) !== view.getUint16(12, true)) throw new Error('Cover checksum mismatch.');\n    const attributes = full ? data.subarray(128, 488) : data.subarray(176, 256);\n    if (attributes.some(v => full ? v > 7 : v < 1 || v > 7)) throw new Error('Invalid cover palette index.');\n    return true;\n  }\n  function preview(payload, full = false) {\n    const width = full ? 160 : 64, height = full ? 144 : 80, count = full ? 8 : 7, base = full ? 0 : 1;\n    const tiles = width * height / 64, colors = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);\n    const rgba = new Uint8ClampedArray(width * height * 4);\n    for (let i = 0; i < tiles; i++) for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {\n      const p = count * 8 + tiles + i * 16 + y * 2;\n      const index = ((payload[p] >>> (7 - x)) & 1) | (((payload[p + 1] >>> (7 - x)) & 1) << 1);\n      const c = colors.getUint16((payload[count * 8 + i] - base) * 8 + index * 2, true);\n      const output = ((Math.floor(i / (width / 8)) * 8 + y) * width + (i % (width / 8)) * 8 + x) * 4;\n      rgba[output] = (R[c] << 3) | (R[c] >>> 2); rgba[output + 1] = (G[c] << 3) | (G[c] >>> 2); rgba[output + 2] = (B[c] << 3) | (B[c] >>> 2); rgba[output + 3] = 255;\n    }\n    return {width, height, rgba};\n  }\n  const api = {ORIGINAL_SHA, PATCHED_SHA, PATCH_SHA, identity, coverPath, sha256, equal, applyIPS, patchedOS, distance, paletteFor, fitImage, encodePixels, convertRGBA, record, validateRecord, preview};\n  scope.CoverCore = api;\n  if (typeof module !== 'undefined') module.exports = api;\n})(globalThis);\n\n'use strict';\nself.onmessage = async ({data}) => {\n  let bitmap;\n  try {\n    bitmap = await createImageBitmap(data.file);\n    if (bitmap.width * bitmap.height > 32000000) throw new Error('Image exceeds 32 megapixels; resize it first.');\n    const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);\n    const context = canvas.getContext('2d', {willReadFrequently: true, colorSpace: 'srgb'});\n    context.drawImage(bitmap, 0, 0);\n    const pixels = context.getImageData(0, 0, bitmap.width, bitmap.height);\n    const result = CoverCore.convertRGBA(pixels.data, bitmap.width, bitmap.height);\n    self.postMessage({id: data.id, ...result}, [result.small.buffer, result.full.buffer]);\n  } catch (error) {\n    self.postMessage({id: data.id, error: error.message || String(error)});\n  } finally { bitmap?.close(); }\n};\n"};
+/* Browser conversion and record formats. No network or filesystem access. */
+(function (scope) {
+  'use strict';
+  const ORIGINAL_SHA = 'c61824768584b01f7fabe290eccc5dd9e10d78c49cc948a9addba1fb86204635';
+  const PATCHED_SHA = '79177677deb1fb6ad0246ffb3f61932383299cd5613ba548e9eefd2f320b468d';
+  const PATCH_SHA = '23f52d58645fb7987eab9ce143edd8769860468e3bf267277d13b0eba16493b2';
+  const R = new Uint8Array(32768), G = new Uint8Array(32768), B = new Uint8Array(32768), C = new Uint8Array(32768);
+  for (let c = 0; c < 32768; c++) {
+    R[c] = c & 31; G[c] = (c >>> 5) & 31; B[c] = (c >>> 10) & 31;
+    C[c] = Math.max(R[c], G[c], B[c]) - Math.min(R[c], G[c], B[c]);
+  }
+  const CRC = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let j = 0; j < 8; j++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    CRC[i] = c >>> 0;
+  }
+  function identity(name) {
+    if (!/^[\x20-\x7e]{1,210}$/.test(name) || /[/\\]/.test(name)) throw new Error('Unsupported ROM filename: ' + name);
+    let crc = 0xffffffff;
+    for (const char of name.toUpperCase()) crc = CRC[(crc ^ char.charCodeAt(0)) & 255] ^ (crc >>> 8);
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+  function coverPath(key, full = false) {
+    const hex = (key >>> 0).toString(16).toUpperCase().padStart(8, '0');
+    return hex[0] + '/' + (full ? 'P' : 'C') + hex + '.CVR';
+  }
+  async function sha256(bytes) {
+    const result = new Uint8Array(await scope.crypto.subtle.digest('SHA-256', bytes));
+    return Array.from(result, b => b.toString(16).padStart(2, '0')).join('');
+  }
+  function equal(a, b) { return a.length === b.length && a.every((v, i) => v === b[i]); }
+  function applyIPS(original, patch) {
+    const ascii = (start, length) => String.fromCharCode(...patch.subarray(start, start + length));
+    if (ascii(0, 5) !== 'PATCH') throw new Error('Invalid patch header.');
+    const output = new Uint8Array(original), used = new Uint8Array(original.length);
+    let p = 5;
+    while (true) {
+      if (ascii(p, 3) === 'EOF') {
+        if (p + 3 !== patch.length) throw new Error('Unexpected patch trailer.');
+        return output;
+      }
+      if (p + 5 > patch.length) throw new Error('Truncated patch.');
+      const offset = patch[p] * 65536 + patch[p + 1] * 256 + patch[p + 2];
+      let count = patch[p + 3] * 256 + patch[p + 4]; p += 5;
+      let bytes;
+      if (!count) {
+        if (p + 3 > patch.length) throw new Error('Truncated patch run.');
+        count = patch[p] * 256 + patch[p + 1]; bytes = new Uint8Array(count).fill(patch[p + 2]); p += 3;
+      } else {
+        if (p + count > patch.length) throw new Error('Truncated patch data.');
+        bytes = patch.subarray(p, p + count); p += count;
+      }
+      if (!count || offset + count > output.length || used.subarray(offset, offset + count).some(Boolean)) throw new Error('Invalid patch range.');
+      used.fill(1, offset, offset + count); output.set(bytes, offset);
+    }
+  }
+  async function patchedOS(original, patch) {
+    if (await sha256(patch) !== PATCH_SHA) throw new Error('The bundled patch is damaged. Download a fresh app.');
+    const hash = await sha256(original);
+    if (original.length !== 81920 || (hash !== ORIGINAL_SHA && hash !== PATCHED_SHA)) {
+      throw new Error('Use the original OS 1.06 GBCOS.BIN. This file is not a supported original or the exact V9 menu.');
+    }
+    const output = hash === PATCHED_SHA ? original : applyIPS(original, patch);
+    if (await sha256(output) !== PATCHED_SHA) throw new Error('Patched OS verification failed. Nothing was written.');
+    return {output, alreadyInstalled: hash === PATCHED_SHA};
+  }
+  const distance = (a, b) => (R[a] - R[b]) ** 2 + (G[a] - G[b]) ** 2 + (B[a] - B[b]) ** 2 + 2 * (C[a] - C[b]) ** 2;
+  function roundEven(value) {
+    const lower = Math.floor(value), fraction = value - lower;
+    return fraction === 0.5 ? lower + (lower % 2) : Math.round(value);
+  }
+  function centre(histogram) {
+    let count = 0, r = 0, g = 0, b = 0, chroma = 0;
+    for (const [c, n] of histogram) { count += n; r += R[c] * n; g += G[c] * n; b += B[c] * n; chroma += C[c] * n; }
+    const mean = [r / count, g / count, b / count];
+    let high = 0, low = 0;
+    for (let i = 1; i < 3; i++) { if (mean[i] > mean[high]) high = i; if (mean[i] < mean[low]) low = i; }
+    const adjust = 2 / 5 * (chroma / count - (mean[high] - mean[low]));
+    mean[high] += adjust; mean[low] -= adjust;
+    const v = mean.map(x => Math.max(0, Math.min(31, roundEven(x))));
+    return v[0] | (v[1] << 5) | (v[2] << 10);
+  }
+  function paletteFor(histogram) {
+    let palette;
+    if (histogram.size <= 4) {
+      palette = [...histogram.keys()];
+      while (palette.length < 4) palette.push(palette[0]);
+      return palette;
+    }
+    const boxes = [[...histogram.entries()]];
+    while (boxes.length < 4) {
+      let chosen = -1, axis = R, best = -1;
+      boxes.forEach((box, index) => {
+        if (box.length < 2) return;
+        const total = box.reduce((sum, e) => sum + e[1], 0);
+        for (const channel of [R, G, B]) {
+          let low = 31, high = 0;
+          for (const [c] of box) { low = Math.min(low, channel[c]); high = Math.max(high, channel[c]); }
+          const score = (high - low) * total;
+          if (score > best) { best = score; chosen = index; axis = channel; }
+        }
+      });
+      if (chosen < 0) break;
+      const box = boxes[chosen].slice().sort((a, b) => axis[a[0]] - axis[b[0]] || a[0] - b[0]);
+      const half = box.reduce((sum, e) => sum + e[1], 0) / 2;
+      let sum = 0, middle = 0;
+      do { sum += box[middle++][1]; } while (sum < half && middle < box.length - 1);
+      middle = Math.min(middle, box.length - 1);
+      boxes.splice(chosen, 1, box.slice(0, middle), box.slice(middle));
+    }
+    palette = boxes.map(box => centre(box));
+    while (palette.length < 4) palette.push(palette[0]);
+    for (let iteration = 0; iteration < 2; iteration++) {
+      const groups = [new Map(), new Map(), new Map(), new Map()];
+      for (const [c, n] of histogram) {
+        let winner = 0;
+        for (let j = 1; j < 4; j++) if (distance(c, palette[j]) < distance(c, palette[winner])) winner = j;
+        groups[winner].set(c, n);
+      }
+      const updated = groups.map((group, i) => group.size ? centre(group) : palette[i]);
+      if (equal(updated, palette)) break;
+      palette = updated;
+    }
+    return palette;
+  }
+  function lanczos(x) {
+    x = Math.abs(x);
+    if (x < 1e-9) return 1;
+    if (x >= 3) return 0;
+    return Math.sin(Math.PI * x) * Math.sin(Math.PI * x / 3) / (Math.PI * Math.PI * x * x / 3);
+  }
+  function weights(input, output) {
+    const scale = input / output, filter = Math.max(1, scale), radius = 3 * filter;
+    return Array.from({length: output}, (_, i) => {
+      const centre = (i + 0.5) * scale - 0.5;
+      const start = Math.max(0, Math.ceil(centre - radius)), end = Math.min(input - 1, Math.floor(centre + radius));
+      const list = []; let sum = 0;
+      for (let x = start; x <= end; x++) { const w = lanczos((x - centre) / filter); list.push([x, w]); sum += w; }
+      return list.map(([x, w]) => [x, w / sum]);
+    });
+  }
+  function fitImage(rgba, sourceWidth, sourceHeight, width, height) {
+    if (!Number.isInteger(sourceWidth) || !Number.isInteger(sourceHeight) || sourceWidth < 1 || sourceHeight < 1 || rgba.length !== sourceWidth * sourceHeight * 4) throw new Error('Invalid source image.');
+    if (sourceWidth * sourceHeight > 32000000) throw new Error('Image exceeds 32 megapixels. Resize the source image first.');
+    const scale = Math.min(width / sourceWidth, height / sourceHeight);
+    const w = Math.max(1, Math.min(width, roundEven(sourceWidth * scale)));
+    const h = Math.max(1, Math.min(height, roundEven(sourceHeight * scale)));
+    const xWeights = weights(sourceWidth, w), yWeights = weights(sourceHeight, h);
+    const horizontal = new Float32Array(w * sourceHeight * 3);
+    for (let y = 0; y < sourceHeight; y++) for (let x = 0; x < w; x++) {
+      const target = (y * w + x) * 3;
+      for (const [sx, weight] of xWeights[x]) {
+        const p = (y * sourceWidth + sx) * 4, alpha = rgba[p + 3] / 255;
+        for (let c = 0; c < 3; c++) horizontal[target + c] += rgba[p + c] * alpha * weight;
+      }
+    }
+    const pixels = new Uint16Array(width * height);
+    const left = Math.floor((width - w) / 2), top = Math.floor((height - h) / 2);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const rgb = [0, 0, 0];
+      for (const [sy, weight] of yWeights[y]) for (let c = 0; c < 3; c++) rgb[c] += horizontal[(sy * w + x) * 3 + c] * weight;
+      const v = rgb.map(value => Math.round(Math.max(0, Math.min(255, value)) * 31 / 255));
+      pixels[(y + top) * width + x + left] = v[0] | (v[1] << 5) | (v[2] << 10);
+    }
+    return pixels;
+  }
+  function encodePixels(pixels, width, height, count, base) {
+    const columns = width / 8, tileCount = width * height / 64;
+    if (!Number.isInteger(columns) || height % 8 || pixels.length !== width * height || count < 1 || count > 8 || base < 0 || base + count > 8) throw new Error('Invalid cover geometry.');
+    const tiles = [], all = new Map();
+    for (let ty = 0; ty < height; ty += 8) for (let tx = 0; tx < width; tx += 8) {
+      const hist = new Map(), colors = [];
+      for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+        const c = pixels[(ty + y) * width + tx + x]; colors.push(c);
+        hist.set(c, (hist.get(c) || 0) + 1); all.set(c, (all.get(c) || 0) + 1);
+      }
+      tiles.push({hist, colors});
+    }
+    const candidates = tiles.map(t => paletteFor(t.hist)), palettes = [paletteFor(all)], caches = new Map();
+    function error(hist, palette) {
+      const key = palette.join(',');
+      let cache = caches.get(key);
+      if (!cache) { cache = new Uint16Array(32768).fill(65535); caches.set(key, cache); }
+      let total = 0;
+      for (const [c, n] of hist) {
+        if (cache[c] === 65535) cache[c] = Math.min(...palette.map(p => distance(c, p)));
+        total += cache[c] * n;
+      }
+      return total;
+    }
+    while (palettes.length < count) {
+      let worst = 0, score = -1;
+      tiles.forEach((t, i) => { const cost = Math.min(...palettes.map(p => error(t.hist, p))); if (cost > score) { score = cost; worst = i; } });
+      palettes.push(candidates[worst]);
+    }
+    function assignments() {
+      return tiles.map(t => {
+        let winner = 0, cost = error(t.hist, palettes[0]);
+        for (let j = 1; j < count; j++) { const next = error(t.hist, palettes[j]); if (next < cost) { cost = next; winner = j; } }
+        return winner;
+      });
+    }
+    for (let iteration = 0; iteration < 4; iteration++) {
+      const assigned = assignments(), groups = Array.from({length: count}, () => new Map());
+      tiles.forEach((t, i) => { const g = groups[assigned[i]]; for (const [c, n] of t.hist) g.set(c, (g.get(c) || 0) + n); });
+      groups.forEach((group, i) => { if (group.size) palettes[i] = paletteFor(group); });
+    }
+    const assigned = assignments(), output = new Uint8Array(count * 8 + tileCount * 17), view = new DataView(output.buffer);
+    palettes.forEach((p, i) => p.forEach((c, j) => view.setUint16(i * 8 + j * 2, c, true)));
+    tiles.forEach((tile, i) => {
+      output[count * 8 + i] = assigned[i] + base;
+      const palette = palettes[assigned[i]];
+      for (let y = 0; y < 8; y++) {
+        let low = 0, high = 0;
+        for (let x = 0; x < 8; x++) {
+          const c = tile.colors[y * 8 + x]; let index = 0;
+          for (let j = 1; j < 4; j++) if (distance(c, palette[j]) < distance(c, palette[index])) index = j;
+          low |= (index & 1) << (7 - x); high |= (index >>> 1) << (7 - x);
+        }
+        output[count * 8 + tileCount + i * 16 + y * 2] = low;
+        output[count * 8 + tileCount + i * 16 + y * 2 + 1] = high;
+      }
+    });
+    return output;
+  }
+  function convertRGBA(rgba, width, height) {
+    return {
+      small: encodePixels(fitImage(rgba, width, height, 64, 80), 64, 80, 7, 1),
+      full: encodePixels(fitImage(rgba, width, height, 160, 144), 160, 144, 8, 0)
+    };
+  }
+  function record(key, payload, full = false) {
+    if (payload.length !== (full ? 6184 : 1416)) throw new Error('Wrong artwork payload size.');
+    const output = new Uint8Array(full ? 6656 : 1536), view = new DataView(output.buffer);
+    output.set(new TextEncoder().encode(full ? 'X7FULL01' : 'X7COVR01'));
+    view.setUint32(8, key, true);
+    if (full) { output.set(payload.subarray(0, 424), 64); output.set(payload.subarray(424), 512); }
+    else output.set(payload, 120);
+    let sum = 0;
+    for (let i = full ? 64 : 120; i < output.length; i++) sum += output[i];
+    view.setUint16(12, sum & 65535, true);
+    validateRecord(output, key, full);
+    return output;
+  }
+  function validateRecord(data, key, full = false) {
+    const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+    if (data.length !== (full ? 6656 : 1536) || String.fromCharCode(...data.subarray(0, 8)) !== (full ? 'X7FULL01' : 'X7COVR01') || view.getUint32(8, true) !== (key >>> 0)) throw new Error('Invalid cover record.');
+    let sum = 0;
+    for (let i = full ? 64 : 120; i < data.length; i++) sum += data[i];
+    if ((sum & 65535) !== view.getUint16(12, true)) throw new Error('Cover checksum mismatch.');
+    const attributes = full ? data.subarray(128, 488) : data.subarray(176, 256);
+    if (attributes.some(v => full ? v > 7 : v < 1 || v > 7)) throw new Error('Invalid cover palette index.');
+    return true;
+  }
+  function preview(payload, full = false) {
+    const width = full ? 160 : 64, height = full ? 144 : 80, count = full ? 8 : 7, base = full ? 0 : 1;
+    const tiles = width * height / 64, colors = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
+    const rgba = new Uint8ClampedArray(width * height * 4);
+    for (let i = 0; i < tiles; i++) for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+      const p = count * 8 + tiles + i * 16 + y * 2;
+      const index = ((payload[p] >>> (7 - x)) & 1) | (((payload[p + 1] >>> (7 - x)) & 1) << 1);
+      const c = colors.getUint16((payload[count * 8 + i] - base) * 8 + index * 2, true);
+      const output = ((Math.floor(i / (width / 8)) * 8 + y) * width + (i % (width / 8)) * 8 + x) * 4;
+      rgba[output] = (R[c] << 3) | (R[c] >>> 2); rgba[output + 1] = (G[c] << 3) | (G[c] >>> 2); rgba[output + 2] = (B[c] << 3) | (B[c] >>> 2); rgba[output + 3] = 255;
+    }
+    return {width, height, rgba};
+  }
+  const api = {ORIGINAL_SHA, PATCHED_SHA, PATCH_SHA, identity, coverPath, sha256, equal, applyIPS, patchedOS, distance, paletteFor, fitImage, encodePixels, convertRGBA, record, validateRecord, preview};
+  scope.CoverCore = api;
+  if (typeof module !== 'undefined') module.exports = api;
+})(globalThis);
+
+/* SD-card operations. Handles are supplied by the user; no network access. */
+(function (scope) {
+  'use strict';
+  const core = scope.CoverCore || require('./core.js');
+  const fold = text => text.toLowerCase();
+  const basename = path => path.split('/').pop();
+  const imageExtension = /\.(png|jpe?g|webp|bmp)$/i;
+  const skipped = new Set(['gbcsys', 'covers', 'system volume information', '$recycle.bin', '.spotlight-v100', '.trashes']);
+  function cancelled(signal) { if (signal?.aborted) throw new DOMException('Cancelled.', 'AbortError'); }
+  async function child(directory, name, kind, create = false) {
+    for await (const [entry, handle] of directory.entries()) {
+      if (fold(entry) === fold(name)) {
+        if (handle.kind !== kind) throw new Error(name + ' exists but is not a ' + kind + '.');
+        return handle;
+      }
+    }
+    if (!create) throw new Error(name + ' was not found. Choose the root of your EverDrive SD card.');
+    return kind === 'directory' ? directory.getDirectoryHandle(name, {create: true}) : directory.getFileHandle(name, {create: true});
+  }
+  async function read(handle) { return new Uint8Array(await (await handle.getFile()).arrayBuffer()); }
+  async function write(handle, bytes) {
+    const stream = await handle.createWritable({keepExistingData: false});
+    try { await stream.write(bytes); await stream.close(); }
+    catch (error) { try { await stream.abort(); } catch (_) {} throw error; }
+    if (!core.equal(await read(handle), bytes)) throw new Error('Read-back verification failed for ' + handle.name + '. Reconnect the card and retry.');
+  }
+  async function osHandle(root) { return child(await child(root, 'GBCSYS', 'directory'), 'GBCOS.BIN', 'file'); }
+  async function inspectOS(root, patch) {
+    const handle = await osHandle(root);
+    return core.patchedOS(await read(handle), patch);
+  }
+  async function install(root, patch) {
+    const handle = await osHandle(root);
+    const result = await core.patchedOS(await read(handle), patch);
+    if (!result.alreadyInstalled) await write(handle, result.output);
+    return {alreadyInstalled: result.alreadyInstalled, sha256: await core.sha256(result.output)};
+  }
+  async function scan(root, {signal, progress = () => {}} = {}) {
+    const result = {roms: [], images: [], folders: new Map([['', root]]), warnings: []};
+    let visited = 0;
+    async function walk(directory, path) {
+      cancelled(signal);
+      for await (const [name, handle] of directory.entries()) {
+        cancelled(signal);
+        const next = path ? path + '/' + name : name;
+        if (handle.kind === 'directory') {
+          if (skipped.has(fold(name))) continue;
+          result.folders.set(next, handle);
+          await walk(handle, next);
+        } else if (/\.gbc?$/i.test(name)) {
+          result.roms.push({name, path: next, system: /\.gbc$/i.test(name) ? 'gbc' : 'gb'});
+        } else if (imageExtension.test(name)) result.images.push({name, path: next, handle});
+        if (++visited % 200 === 0) progress({stage: 'scan', visited, roms: result.roms.length, images: result.images.length});
+      }
+    }
+    // A partial scan must not remove covers for unscanned games.
+    await walk(root, '');
+    result.roms.sort((a, b) => a.path.localeCompare(b.path));
+    result.images.sort((a, b) => a.path.localeCompare(b.path));
+    return result;
+  }
+  function inside(path, folder) { return folder === '' || fold(path).startsWith(fold(folder) + '/'); }
+  function plan(catalog, selected) {
+    if (selected.gb == null && selected.gbc == null) throw new Error('Choose at least one artwork folder.');
+    for (const system of ['gb', 'gbc']) if (selected[system] != null && !catalog.folders.has(selected[system])) throw new Error('The selected artwork folder is no longer on this card. Choose the card again.');
+    const report = {format: 'x7-cover-web-report-1', profile: 'source-chroma-web-v1', roms: catalog.roms.length,
+      matched: [], missing: [], ambiguous: [], unsupported: [], skippedSystems: [], pruneKeys: [], warnings: [...catalog.warnings]};
+    const matches = [], keys = new Map(), indexes = {};
+    for (const system of ['gb', 'gbc']) {
+      const folder = selected[system], index = new Map();
+      if (folder == null) { report.skippedSystems.push(system); indexes[system] = index; continue; }
+      for (const image of catalog.images.filter(i => inside(i.path, folder))) {
+        const name = image.name.replace(imageExtension, '');
+        // Scrapers may keep the ROM extension, e.g. Example.gb.png.
+        if (/\.gbc?$/i.test(name) && !name.toLowerCase().endsWith('.' + system)) continue;
+        const stem = fold(name.replace(/\.gbc?$/i, ''));
+        if (!index.has(stem)) index.set(stem, []);
+        index.get(stem).push(image);
+      }
+      indexes[system] = index;
+    }
+    for (const rom of catalog.roms) {
+      let key;
+      try { key = core.identity(rom.name); }
+      catch (error) { report.unsupported.push({rom: rom.path, reason: error.message}); continue; }
+      const canonical = rom.name.toUpperCase();
+      if (keys.has(key) && keys.get(key) !== canonical) throw new Error('Cover-key collision: ' + keys.get(key) + ' and ' + rom.name + '. Rename one ROM and its image.');
+      keys.set(key, canonical);
+      if (selected[rom.system] == null) continue;
+      report.pruneKeys.push(key.toString(16).toUpperCase().padStart(8, '0'));
+      const stem = fold(rom.name.replace(/\.gbc?$/i, ''));
+      let candidates = indexes[rom.system].get(stem) || [];
+      // A mirrored SD-relative path is stronger than a basename match.
+      const romRelative = fold(rom.path.replace(/\.gbc?$/i, ''));
+      const folder = selected[rom.system];
+      const exact = candidates.filter(image => {
+        const relative = image.path.slice(folder ? folder.length + 1 : 0).replace(imageExtension, '').replace(/\.gbc?$/i, '');
+        return fold(relative) === romRelative;
+      });
+      if (exact.length) candidates = exact;
+      if (!candidates.length) report.missing.push(rom.path);
+      else if (candidates.length > 1) report.ambiguous.push({rom: rom.path, images: candidates.map(i => i.path)});
+      else {
+        matches.push({rom, image: candidates[0], key});
+        report.matched.push({rom: rom.path, image: candidates[0].path, key: key.toString(16).toUpperCase().padStart(8, '0')});
+      }
+    }
+    if (!matches.length) throw new Error('No artwork matched. Use image filenames matching your ROM names, including region tags, and check the GB/GBC folders.');
+    return {matches, report};
+  }
+  async function convert(planResult, converter, {signal, progress = () => {}, workers = 2} = {}) {
+    const unique = [...new Map(planResult.matches.map(m => [m.image.path, m.image])).values()];
+    const converted = new Map();
+    let next = 0, done = 0;
+    async function work() {
+      while (next < unique.length) {
+        cancelled(signal);
+        const image = unique[next++];
+        let payload;
+        try { payload = await converter(await image.handle.getFile(), image.path, signal); }
+        catch (error) { if (signal?.aborted) cancelled(signal); throw new Error(image.path + ': ' + error.message); }
+        cancelled(signal);
+        converted.set(image.path, payload);
+        progress({stage: 'convert', done: ++done, total: unique.length, name: image.name, payload});
+      }
+    }
+    await Promise.all(Array.from({length: Math.max(1, Math.min(4, workers, unique.length))}, work));
+    const records = new Map();
+    for (const match of planResult.matches) {
+      cancelled(signal);
+      const payload = converted.get(match.image.path);
+      for (const full of [false, true]) {
+        const path = core.coverPath(match.key, full), bytes = core.record(match.key, full ? payload.full : payload.small, full);
+        if (records.has(path) && !core.equal(records.get(path), bytes)) throw new Error('Different artwork matches the same ROM filename: ' + match.rom.name + '. Rename one ROM and its artwork before rebuilding.');
+        records.set(path, bytes);
+      }
+    }
+    return {records, report: {...planResult.report, uniqueImages: unique.length, covers: records.size / 2}};
+  }
+  async function save(root, prepared, {signal, progress = () => {}} = {}) {
+    cancelled(signal);
+    if (!prepared.records.size) throw new Error('No converted covers to save.');
+    // Revalidate every record before the first write.
+    for (const [path, bytes] of prepared.records) {
+      const m = /^([0-9A-F])\/([CP])([0-9A-F]{8})\.CVR$/.exec(path);
+      if (!m || m[1] !== m[3][0]) throw new Error('Invalid output path.');
+      core.validateRecord(bytes, parseInt(m[3], 16), m[2] === 'P');
+    }
+    const covers = await child(root, 'COVERS', 'directory', true), folders = new Map();
+    let done = 0, removed = 0;
+    for (const [path, bytes] of prepared.records) {
+      cancelled(signal);
+      const [bucket, filename] = path.split('/');
+      if (!folders.has(bucket)) {
+        const handle = await child(covers, bucket, 'directory', true), files = new Map();
+        for await (const [name, entry] of handle.entries()) files.set(fold(name), entry);
+        folders.set(bucket, {handle, files});
+      }
+      const folder = folders.get(bucket);
+      let target = folder.files.get(fold(filename));
+      if (target && target.kind !== 'file') throw new Error('A directory blocks COVERS/' + path + '.');
+      if (!target) { target = await folder.handle.getFileHandle(filename, {create: true}); folder.files.set(fold(filename), target); }
+      await write(target, bytes);
+      progress({stage: 'save', done: ++done, total: prepared.records.size});
+    }
+    // Only remove recognized records, and only after every new file is verified.
+    // Records from an unselected system are kept using the ROM-name keys.
+    for await (const [bucket, directory] of covers.entries()) {
+      if (directory.kind !== 'directory' || !/^[0-9A-F]$/i.test(bucket)) continue;
+      for await (const [name, handle] of directory.entries()) {
+        cancelled(signal);
+        if (handle.kind !== 'file') continue;
+        const m = /^([CP])([0-9A-F]{8})\.CVR$/i.exec(name);
+        const path = bucket.toUpperCase() + '/' + name.toUpperCase();
+        if (!m || m[2][0].toUpperCase() !== bucket.toUpperCase() || prepared.records.has(path)) continue;
+        // When only one system is supplied, don't discard the other library.
+        if (prepared.report.skippedSystems.length && !prepared.report.pruneKeys?.includes(m[2].toUpperCase())) continue;
+        try { core.validateRecord(await read(handle), parseInt(m[2], 16), m[1].toUpperCase() === 'P'); }
+        catch (_) { prepared.report.warnings.push('Unrecognized file left untouched: COVERS/' + bucket + '/' + name); continue; }
+        await directory.removeEntry(name); removed++;
+      }
+    }
+    return {...prepared.report, written: done, removed, completed: true};
+  }
+  const api = {child, read, write, osHandle, inspectOS, install, scan, plan, convert, save, cancelled};
+  scope.CoverCard = api;
+  if (typeof module !== 'undefined') module.exports = api;
+})(globalThis);
+
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const patch = Uint8Array.from(atob(APP_DATA.patch), c => c.charCodeAt(0));
+  let root = null, catalog = null, busy = false, osReady = false, menuInstalled = false, controller = null, lastReport = null, phase = '';
+  const supported = !!window.showDirectoryPicker && !!window.Worker && !!window.OffscreenCanvas && !!window.crypto?.subtle;
+  function status(message, error = false) {
+    $('status').textContent = message;
+    $('status').classList.toggle('error', error);
+    $('status').setAttribute('role', error ? 'alert' : 'status');
+  }
+  function controls() {
+    $('choose').disabled = busy || !supported;
+    $('choose').classList.toggle('secondary', !!root);
+    $('choose').textContent = root ? 'Change SD card' : 'Choose SD card';
+    $('card-state').classList.toggle('connected', !!root);
+    $('install').disabled = busy || !root || !osReady;
+    const needsInstall = !!root && osReady && !menuInstalled && !busy;
+    const installed = !!root && osReady && menuInstalled && !busy;
+    $('install-area').classList.toggle('is-next', needsInstall);
+    $('install-area').classList.toggle('is-complete', installed);
+    $('install').classList.toggle('secondary', menuInstalled);
+    $('install').textContent = busy && phase === 'install' ? 'Installing…' : menuInstalled ? 'Verify installed menu' : 'Install menu';
+    $('install-next').hidden = !needsInstall && !installed;
+    const nextAction = installed ? '✓ Menu installed — continue to Step 2.' : '→ Next: click Install menu';
+    if ($('install-next').textContent !== nextAction) $('install-next').textContent = nextAction;
+    const coversUnlocked = !!root && osReady && menuInstalled;
+    $('covers-lock').hidden = coversUnlocked;
+    $('rescan').disabled = busy || !coversUnlocked;
+    $('gb').disabled = $('gbc').disabled = busy || !coversUnlocked || !catalog;
+    $('build').disabled = busy || !coversUnlocked || !catalog || ($('gb').value === '-' && $('gbc').value === '-');
+    $('cancel').hidden = !busy || !controller;
+    $('cancel').disabled = !!controller?.signal.aborted;
+    $('report').hidden = !lastReport;
+    $('progress').hidden = !busy;
+  }
+  function clearCompletion() { $('completion').hidden = true; }
+  function setBusy(value) { busy = value; if (value) clearCompletion(); controls(); }
+  function progress(event) {
+    phase = event.stage;
+    if (event.stage === 'scan') {
+      $('progress').removeAttribute('value');
+      status('Reading the card: ' + event.roms + ' games, ' + event.images + ' images found…');
+    } else {
+      $('progress').max = event.total; $('progress').value = event.done;
+      status(event.stage === 'convert' ? 'Converting ' + event.done + ' of ' + event.total + ' images · ' + event.name : 'Writing and checking ' + event.done + ' of ' + event.total + ' cover files…');
+      if (event.payload) drawPreview(event.payload, event.name);
+    }
+  }
+  function drawPreview(payload, name) {
+    $('preview-empty').hidden = true; $('preview-content').hidden = false;
+    for (const full of [false, true]) {
+      const image = CoverCore.preview(full ? payload.full : payload.small, full);
+      const canvas = $(full ? 'full-preview' : 'small-preview');
+      canvas.getContext('2d').putImageData(new ImageData(image.rgba, image.width, image.height), 0, 0);
+    }
+    $('preview-name').textContent = name;
+  }
+  function populateFolders(previous = {}) {
+    const counts = new Map();
+    for (const image of catalog.images) {
+      const parts = image.path.split('/'); parts.pop();
+      while (parts.length) { const path = parts.join('/'); counts.set(path, (counts.get(path) || 0) + 1); parts.pop(); }
+    }
+    if (catalog.images.length) counts.set('', catalog.images.length);
+    for (const system of ['gb', 'gbc']) {
+      const select = $(system); select.replaceChildren(new Option('Skip this system', '-'));
+      for (const path of [...counts.keys()].sort((a, b) => a.localeCompare(b))) select.add(new Option((path || 'SD-card root') + ' · ' + counts.get(path) + ' images', path));
+      select.value = previous[system] != null && counts.has(previous[system]) ? previous[system] : '-';
+    }
+    $('library-info').textContent = catalog.roms.length + ' games and ' + catalog.images.length + ' images found on this card.';
+    $('library-info').hidden = false;
+  }
+  function selections() { return {gb: $('gb').value === '-' ? null : $('gb').value, gbc: $('gbc').value === '-' ? null : $('gbc').value}; }
+  async function refresh(previous = {}) {
+    $('library-info').hidden = true;
+    catalog = await CoverCard.scan(root, {signal: controller.signal, progress});
+    populateFolders(previous);
+  }
+  function failure(error) {
+    const interrupted = error.name === 'AbortError';
+    const saving = phase === 'save';
+    status(interrupted ? (saving ? 'Stopped. Some cover files may have been updated. Run Build covers again to finish.' : 'Cancelled. No new covers were written.') : error.message + (saving ? ' The library may be partially updated; run Build covers again to finish.' : ''), !interrupted);
+  }
+  $('choose').addEventListener('click', async () => {
+    let chosen;
+    try { chosen = await window.showDirectoryPicker({id: 'everdrive-card', mode: 'readwrite'}); }
+    catch (error) { if (error.name !== 'AbortError') status(error.message, true); return; }
+    root = chosen; catalog = null; osReady = false; menuInstalled = false; lastReport = null;
+    $('library-info').hidden = true;
+    controller = new AbortController(); phase = 'scan'; setBusy(true);
+    $('card-name').textContent = root.name || 'SD card'; $('card-state').textContent = 'Connected';
+    $('os-info').textContent = 'Checking GBCSYS/GBCOS.BIN…';
+    try {
+      const result = await CoverCard.inspectOS(root, patch);
+      osReady = true;
+      menuInstalled = result.alreadyInstalled;
+      $('os-info').textContent = menuInstalled ? 'Menu V9 is already installed.' : 'Original OS 1.06 found. Your card is ready for the cover menu.';
+    } catch (error) { $('os-info').textContent = error.message; }
+    try {
+      await refresh();
+      status(!osReady ? 'Card connected. Check the OS message in Step 1 before installing.' : menuInstalled ? 'Menu V9 is already installed. Continue to Step 2 to build your covers.' : 'Card connected. Click Install menu in Step 1 to continue.', !osReady);
+    }
+    catch (error) { failure(error); }
+    finally {
+      controller = null; setBusy(false);
+      if (osReady && !menuInstalled) $('install').focus({preventScroll: true});
+    }
+  });
+  $('install').addEventListener('click', async () => {
+    phase = 'install'; setBusy(true); status('Installing and verifying GBCSYS/GBCOS.BIN…');
+    try {
+      const result = await CoverCard.install(root, patch);
+      menuInstalled = true;
+      $('os-info').textContent = 'Menu V9 installed and verified.';
+      status(result.alreadyInstalled ? 'The installed menu is already the correct V9 version.' : 'Menu installed. You can now build your covers.');
+    } catch (error) {
+      menuInstalled = false; osReady = false;
+      $('os-info').textContent = error.message;
+      status(error.message + ' Choose the card again to recheck the menu.', true);
+    }
+    finally { setBusy(false); }
+  });
+  $('rescan').addEventListener('click', async () => {
+    if (!root || !osReady || !menuInstalled) { status('Install the menu in Step 1 to unlock artwork selection.', true); return; }
+    controller = new AbortController(); phase = 'scan'; setBusy(true);
+    try { await refresh(selections()); status('Card scan complete.'); }
+    catch (error) { catalog = null; failure(error); }
+    finally { controller = null; setBusy(false); }
+  });
+  for (const system of ['gb', 'gbc']) $(system).addEventListener('change', () => { clearCompletion(); controls(); });
+  function workerPool(signal) {
+    const url = URL.createObjectURL(new Blob([APP_DATA.worker], {type: 'text/javascript'}));
+    const workers = [], pending = new Set();
+    let id = 0;
+    function dispose() {
+      for (const worker of workers) worker.terminate();
+      for (const job of pending) job.reject(new DOMException('Cancelled.', 'AbortError'));
+      pending.clear(); URL.revokeObjectURL(url); signal.removeEventListener('abort', dispose);
+    }
+    signal.addEventListener('abort', dispose, {once: true});
+    function convert(file) {
+      CoverCard.cancelled(signal);
+      let worker = workers.find(item => !item.busy);
+      if (!worker) { worker = new Worker(url); workers.push(worker); }
+      worker.busy = true;
+      return new Promise((resolve, reject) => {
+        const job = {reject}; pending.add(job); const task = ++id;
+        function finish() { worker.busy = false; pending.delete(job); worker.onmessage = worker.onerror = null; }
+        worker.onmessage = ({data}) => {
+          if (data.id !== task) return;
+          finish(); if (data.error) reject(new Error(data.error)); else resolve({small: data.small, full: data.full});
+        };
+        worker.onerror = event => { finish(); reject(new Error(event.message || 'Artwork worker failed.')); };
+        worker.postMessage({id: task, file});
+      });
+    }
+    return {convert, dispose};
+  }
+  $('build').addEventListener('click', async () => {
+    if (!root || !osReady || !menuInstalled || !catalog) { status('Install the menu in Step 1 before building your covers.', true); return; }
+    const selected = selections();
+    controller = new AbortController(); phase = 'scan'; lastReport = null; setBusy(true);
+    const pool = workerPool(controller.signal);
+    try {
+      // Rescan immediately before planning: do not prune from an old listing.
+      await refresh(selected);
+      const planned = CoverCard.plan(catalog, selected);
+      lastReport = {...planned.report, completed: false};
+      const prepared = await CoverCard.convert(planned, pool.convert, {signal: controller.signal, progress, workers: 2});
+      phase = 'save';
+      lastReport = await CoverCard.save(root, prepared, {signal: controller.signal, progress});
+      status('Done. ' + lastReport.covers + ' covers and full previews saved to COVERS at the SD-card root.' + (lastReport.missing.length || lastReport.ambiguous.length || lastReport.unsupported.length ? ' Download the report to check unmatched games.' : '') + ' Safely eject your card when finished.');
+      $('completion').hidden = false;
+      $('completion').scrollIntoView({block: 'nearest', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    } catch (error) {
+      controller.abort();
+      if (lastReport) { lastReport.completed = false; lastReport.error = error.message; }
+      failure(error);
+    } finally { pool.dispose(); controller = null; setBusy(false); }
+  });
+  $('cancel').addEventListener('click', () => { controller?.abort(); $('cancel').disabled = true; });
+  $('report').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(lastReport, null, 2) + '\n'], {type: 'application/json'}));
+    const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'cover-menu-report.json'; anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+  if (!supported) {
+    $('compatibility').hidden = false;
+    status('Open this app in desktop Chrome or Edge to write directly to your SD card.', true);
+  }
+  controls();
+})();
+
+</script>
+</body>
+</html>
