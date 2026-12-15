@@ -2,7 +2,7 @@
 
 ## Quick install
 
-**Requires:** EverDrive GB X7 · OS 1.06 / FPGA 07 · Your own artwork (use [Mini Scraper ↗](https://github.com/tzubertowski/mini-scraper-cfw) or a similar tool)
+**Requires:** EverDrive GB X7 · OS 1.06 / FPGA 07 · Your own artwork (use [Mini Scraper ↗](https://github.com/tzubertowski/mini-scraper-cfw), [LaunchBox ↗](https://www.launchbox-app.com/) or a similar tool)
 
 1. **Back up your SD card.** `GBCSYS/GBCOS.BIN` must be [original OS 1.06](https://krikzz.com/pub/support/everdrive-gb/x-series/OS/GBC-OS-v1.06.zip)
 2. **[Open web app ↗](https://lemoncoda.github.io/everdrive-gb-x7-cover-art/)** in desktop **Chrome or Edge**.  
